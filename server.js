@@ -31,6 +31,7 @@ app.use('/', mainRoutes);
 app.use('/', contactRoutes);
 
 //------------------------ena zedto 
+
 app.get('/sitemap.xml', (req, res) => {
     res.type('application/xml');
 
@@ -43,6 +44,16 @@ app.get('/sitemap.xml', (req, res) => {
         </url>
     </urlset>
     `);
+});
+
+app.get('/robots.txt', (req, res) => {
+    res.type('text/plain');
+
+    res.send(`User-agent: *
+Allow: /
+
+Sitemap: https://sbaisalah.onrender.com/sitemap.xml
+`);
 });
 // --- 404 handler (no route matched) ---------------------------------------
 app.use((req, res) => {
