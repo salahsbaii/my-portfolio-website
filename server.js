@@ -30,6 +30,20 @@ app.use((req, res, next) => {
 app.use('/', mainRoutes);
 app.use('/', contactRoutes);
 
+//------------------------ena zedto 
+app.get('/sitemap.xml', (req, res) => {
+    res.type('application/xml');
+
+    res.send(`<?xml version="1.0" encoding="UTF-8"?>
+    <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+        <url>
+            <loc>https://sbaisalah.onrender.com/</loc>
+            <changefreq>monthly</changefreq>
+            <priority>1.0</priority>
+        </url>
+    </urlset>
+    `);
+});
 // --- 404 handler (no route matched) ---------------------------------------
 app.use((req, res) => {
   res.status(404).render('404', { title: 'Page not found' });
