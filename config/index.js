@@ -34,6 +34,19 @@ const config = {
     },
     cvPath: '/documents/Sbai-Salah-CV.pdf',
     profileImage: '/images/profile.jpeg',
+    skills: [
+      'HTML',
+      'CSS',
+      'JavaScript',
+      'Java',
+      'PHP',
+      'Python',
+      'Oracle SQL',
+      'Node.js',
+      'MongoDB',
+      'Flutter',
+      'WordPress',
+    ],
     social: {
       // Replace these clearly marked placeholders with your real links.
       github: 'https://github.com/salahsbaii',

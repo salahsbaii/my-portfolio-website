@@ -110,8 +110,25 @@
       </div>
 
       <span class="sr-only" id="projects">Projects section placeholder</span>
-      <span class="sr-only" id="skills">Skills section placeholder</span>
       <span class="sr-only" id="certifications">Certifications section placeholder</span>
+    </section>
+
+    <section class="section skills" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <header class="section__header skills__header">
+          <p class="eyebrow">Skills</p>
+          <h2 id="skills-title">Technologies I work with.</h2>
+        </header>
+
+        <div class="skills__grid">
+          <% site.skills.forEach((skill, index) => { %>
+            <article class="skill-card card">
+              <span class="skill-card__number" aria-hidden="true"><%= String(index + 1).padStart(2, '0') %></span>
+              <h3><%= skill %></h3>
+            </article>
+          <% }) %>
+        </div>
+      </div>
     </section>
 
     <section class="section section--alt contact" id="contact" aria-labelledby="contact-title">
