@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('partials/head') %>
+<body>
+  <%- include('partials/navbar') %>
+
+  <main id="main">
+    <section class="hero hero--center">
+      <div class="container">
+        <p class="eyebrow">Error 500</p>
+        <h1 class="hero__title">Something went wrong</h1>
+        <p class="hero__text">An unexpected error occurred. Please try again later.</p>
+        <% if (message) { %>
+          <pre class="error-details"><%= message %></pre>
+        <% } %>
+        <div class="hero__actions">
+          <a href="/" class="btn btn--primary">Back to home</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

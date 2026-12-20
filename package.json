@@ -1,0 +1,29 @@
+{
+  "name": "my-portfolio",
+  "version": "1.0.0",
+  "description": "Personal portfolio website built with Node.js, Express and EJS.",
+  "main": "server.js",
+  "private": true,
+  "engines": {
+    "node": ">=18.11.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "portfolio",
+    "express",
+    "ejs"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "mongoose": "^9.13.6",
+    "resend": "^6.50.0"
+  }
+}

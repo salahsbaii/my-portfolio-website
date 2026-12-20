@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('partials/head') %>
+<body>
+  <%- include('partials/navbar') %>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Development only</p>
+        <h1 class="hero__title">Design system</h1>
+        <p class="hero__text">
+          A reference for the colors, typography, buttons and cards used across the site.
+          This page is not available when NODE_ENV is production.
+        </p>
+      </div>
+    </section>
+
+    <!-- Colors -->
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section__header">
+          <p class="eyebrow">01</p>
+          <h2>Colors</h2>
+          <p class="lead">Black dominates, gray builds surfaces, purple marks what matters.</p>
+        </div>
+
+        <div class="grid grid--3">
+          <% const swatches = [
+            { name: 'Background', token: '--color-bg', value: '#09090B' },
+            { name: 'Background alt', token: '--color-bg-alt', value: '#111114' },
+            { name: 'Card', token: '--color-card', value: '#18181B' },
+            { name: 'Elevated / border', token: '--color-elevated', value: '#27272A' },
+            { name: 'Text', token: '--color-text', value: '#F4F4F5' },
+            { name: 'Text secondary', token: '--color-text-secondary', value: '#A1A1AA' },
+            { name: 'Text muted (decorative only)', token: '--color-text-muted', value: '#71717A' },
+            { name: 'Accent', token: '--color-accent', value: '#8B5CF6' },
+            { name: 'Accent hover', token: '--color-accent-hover', value: '#A78BFA' }
+          ]; %>
+          <% swatches.forEach((swatch) => { %>
+            <div class="swatch">
+              <div class="swatch__color" style="background: var(<%= swatch.token %>);"></div>
+              <div class="swatch__info">
+                <span class="swatch__name"><%= swatch.name %></span>
+                <span class="swatch__value"><%= swatch.token %> &middot; <%= swatch.value %></span>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+      </div>
+    </section>
+
+    <!-- Typography -->
+    <section class="section">
+      <div class="container">
+        <div class="section__header">
+          <p class="eyebrow">02</p>
+          <h2>Typography</h2>
+          <p class="lead">Inter for text, a monospace stack for small technical labels.</p>
+        </div>
+
+        <div class="guide-block stack" style="--stack-space: var(--space-5);">
+          <h1>Heading 1, display</h1>
+          <h2>Heading 2, section title</h2>
+          <h3>Heading 3, subsection</h3>
+          <h4>Heading 4</h4>
+          <p class="lead">Lead paragraph used as a subtitle under a heading.</p>
+          <p>Body text uses the secondary gray with a relaxed line height, so longer paragraphs stay comfortable to read on a dark background.</p>
+          <p><small>Small text for captions and notes.</small></p>
+          <p class="eyebrow">Eyebrow label</p>
+          <p><a class="link" href="#main">An inline text link</a> and <code>inline code</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Buttons -->
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section__header">
+          <p class="eyebrow">03</p>
+          <h2>Buttons</h2>
+          <p class="lead">Primary for the main action, secondary for alternatives, ghost for quiet actions.</p>
+        </div>
+
+        <div class="guide-block stack" style="--stack-space: var(--space-5);">
+          <div class="cluster">
+            <a href="#main" class="btn btn--primary">Primary</a>
+            <a href="#main" class="btn btn--secondary">Secondary</a>
+            <a href="#main" class="btn btn--ghost">Ghost</a>
+          </div>
+          <div class="cluster">
+            <a href="#main" class="btn btn--primary btn--sm">Small</a>
+            <a href="#main" class="btn btn--primary">Default</a>
+            <a href="#main" class="btn btn--primary btn--lg">Large</a>
+          </div>
+          <div class="cluster">
+            <button type="button" class="btn btn--primary" disabled>Disabled primary</button>
+            <button type="button" class="btn btn--secondary" disabled>Disabled secondary</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cards -->
+    <section class="section">
+      <div class="container">
+        <div class="section__header">
+          <p class="eyebrow">04</p>
+          <h2>Cards and badges</h2>
+          <p class="lead">One card style, with an interactive variant that reacts on hover and keyboard focus.</p>
+        </div>
+
+        <div class="grid grid--3">
+          <article class="card">
+            <p class="card__meta">Default card</p>
+            <h3 class="card__title">Card title</h3>
+            <p class="card__text">Cards group related content on a gray surface with a subtle border.</p>
+            <div class="card__footer">
+              <span class="badge">Badge</span>
+              <span class="badge">Another</span>
+            </div>
+          </article>
+
+          <a href="#main" class="card card--interactive">
+            <p class="card__meta">Interactive card</p>
+            <h3 class="card__title">Hover or focus me</h3>
+            <p class="card__text">The border turns purple and a soft glow appears. Use it for clickable items.</p>
+            <div class="card__footer">
+              <span class="badge badge--accent">Accent badge</span>
+            </div>
+          </a>
+
+          <article class="card card--elevated">
+            <p class="card__meta">Elevated card</p>
+            <h3 class="card__title">Elevated surface</h3>
+            <p class="card__text">A lighter gray surface for content that should stand out from regular cards.</p>
+            <div class="card__footer">
+              <span class="badge">Badge</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="navbar">
+  <div class="container navbar__inner">
+    <a href="/" class="navbar__brand" aria-label="<%= site.name %> - Home">
+      <span class="navbar__brand-mark">SS</span>
+      <span><%= site.name %></span>
+    </a>
+
+    <button class="navbar__toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav aria-label="Primary">
+      <ul class="navbar__links" id="nav-links">
+        <li><a href="#home" <%- currentPath === '/' ? 'aria-current="page"' : '' %>>Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li>
+          <a class="navbar__cv" href="<%= site.cvPath %>" download>Download CV</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
