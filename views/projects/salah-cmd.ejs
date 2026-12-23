@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../partials/head') %>
+<body>
+  <%- include('../partials/navbar') %>
+
+  <main id="main">
+    <section class="section command-page" aria-labelledby="command-title">
+      <div class="container">
+        <header class="section__header command-page__header">
+          <p class="eyebrow">Interactive project</p>
+          <h1 id="command-title">Salah CMD</h1>
+          <p class="lead">A little terminal to learn more about me. Type <code>help</code> to get started.</p>
+        </header>
+
+        <div class="command-layout">
+          <section class="terminal card" aria-label="Salah CMD terminal">
+            <div class="terminal__header" aria-hidden="true">
+              <span class="terminal__lights"><i></i><i></i><i></i></span>
+              <span>salah-cmd</span>
+              <span></span>
+            </div>
+
+            <div class="terminal__output" data-terminal-output role="log" aria-live="polite" aria-relevant="additions text">
+              <p class="terminal__welcome">Welcome to Salah CMD. Type <code>help</code> to see available commands.</p>
+            </div>
+
+            <form class="terminal__form" data-terminal-form autocomplete="off">
+              <label class="sr-only" for="terminal-command">Enter a command</label>
+              <span class="terminal__prompt" aria-hidden="true">guest@salah:~$</span>
+              <input
+                id="terminal-command"
+                name="command"
+                class="terminal__input"
+                type="text"
+                spellcheck="false"
+                autocapitalize="off"
+                aria-describedby="terminal-hint"
+                placeholder="type a command..."
+                autofocus
+              >
+              <span id="terminal-hint" class="sr-only">Press Enter to run the command.</span>
+              <button class="sr-only" type="submit">Run command</button>
+            </form>
+          </section>
+
+          <aside class="command-guide card" aria-labelledby="command-guide-title">
+            <p class="card__meta">Quick reference</p>
+            <h2 class="card__title" id="command-guide-title">Commands</h2>
+            <p class="command-guide__intro">Type a command in the terminal, or select one here.</p>
+            <ul class="command-guide__list">
+              <li><button type="button" data-run-command="name"><code>name</code><span>My name</span></button></li>
+              <li><button type="button" data-run-command="university"><code>university</code><span>Where I study</span></button></li>
+              <li><button type="button" data-run-command="email"><code>email</code><span>My email address</span></button></li>
+              <li><button type="button" data-run-command="help"><code>help</code><span>Show available commands</span></button></li>
+              <li><button type="button" data-run-command="clear"><code>clear</code><span>Clear the terminal</span></button></li>
+            </ul>
+            <a class="link command-guide__back" href="/#projects">&larr; Back to projects</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <%- include('../partials/footer') %>
+
+  <script src="/js/salah-cmd.js" defer></script>
+</body>
+</html>

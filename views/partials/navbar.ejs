@@ -14,12 +14,12 @@
 
     <nav aria-label="Primary">
       <ul class="navbar__links" id="nav-links">
-        <li><a href="#home" <%- currentPath === '/' ? 'aria-current="page"' : '' %>>Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#certifications">Certifications</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="<%= currentPath === '/' ? '#home' : '/' %>" <%- currentPath === '/' ? 'aria-current="page"' : '' %>>Home</a></li>
+        <li><a href="<%= currentPath === '/' ? '#about' : '/#about' %>">About</a></li>
+        <li><a href="<%= currentPath === '/' ? '#skills' : '/#skills' %>">Skills</a></li>
+        <li><a href="<%= currentPath === '/' ? '#projects' : '/#projects' %>">Projects</a></li>
+        <li><a href="<%= currentPath === '/' ? '#certifications' : '/#certifications' %>">Certifications</a></li>
+        <li><a href="<%= currentPath === '/' ? '#contact' : '/#contact' %>">Contact</a></li>
         <li>
           <a class="navbar__cv" href="<%= site.cvPath %>" download>Download CV</a>
         </li>

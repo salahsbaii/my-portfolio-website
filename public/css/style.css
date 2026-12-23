@@ -824,6 +824,10 @@ code {
   border-top: var(--border-width) solid var(--color-border);
 }
 
+.project-card {
+  min-height: 100%;
+}
+
 @media (min-width: 640px) {
   .card {
     padding: var(--space-6);

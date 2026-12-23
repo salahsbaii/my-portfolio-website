@@ -2,7 +2,7 @@
   <meta name="google-site-verification" content="4Zpva3Lt5xqP47MOz7ACvh0RvZnn68T2_Kopg5yfsSM">
   <meta charset="UTF-8">
 
-<title>Salah Sbai | Software Developer & Big Data Enthusiast</title>
+<title><%= title === 'Salah CMD' ? 'Salah CMD | ' : '' %>Salah Sbai | Software Developer & Big Data Enthusiast</title>
 
 <meta name="description" content="Welcome to the official portfolio of Salah Sbai(salah sbai ) isims ,isim sfax, صالح سباعي, 
 Computer Science student specializing in Big Data, Software Development, Artificial Intelligence,kairouan , sfax,tunisia , salah sbai , software developer, big data enthusiast, and web developer. Passionate about
@@ -28,4 +28,7 @@ Computer Science student specializing in Big Data, Software Development, Artific
 
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/contact.css">
+  <% if (title === 'Salah CMD') { %>
+    <link rel="stylesheet" href="/css/salah-cmd.css">
+  <% } %>
 </head>

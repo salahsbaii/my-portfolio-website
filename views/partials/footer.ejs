@@ -10,6 +10,6 @@
       <a href="<%= site.social.email %>" title="Email - replace placeholder">Email</a>
     </nav>
 
-    <a class="footer__top" href="#home">Back to top</a>
+    <a class="footer__top" href="<%= currentPath === '/' ? '#home' : '/' %>">Back to top</a>
   </div>
 </footer>
