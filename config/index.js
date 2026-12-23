@@ -25,7 +25,7 @@ const config = {
       biography:
         'I am a second-year Computer Science student at the Higher Institute of Computer Science and Multimedia of Sfax, University of Sfax. My academic interests include Big Data, programming, and data analysis. I am motivated to develop my technical skills and grow toward a career in data science.',
       university: 'University of Sfax',
-      institution: 'The higher Institute of Computer Science and Multimedia of Sfax',
+      institution: 'The higher Institute of Computer Science and Multimedia of Sfax ISIMS',
       degree: 'bachelor-computer science',
       academicYear: 'Second year 2/3 ',
       interests: ['Big Data', 'Programming', 'Data Analysis','vibe coding','coding', 'Data Science'],
