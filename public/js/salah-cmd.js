@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const commands = {
     name: 'sbai salah',
-    university: 'The Higher Institute of Computer Science and Multimedia of Sfax || University of Sfax',
+    university: 'The Higher Institute of Computer Science and Multimedia of Sfax || University of Sfax l’institut supérieur d’informatique et multimédia de Sfax || جامعة صفاقس - المعهد العالي للإعلامية والوسائط المتعددة بصفاقس',
     email: 'sbaisalah123@gmail.com',
   };
 
