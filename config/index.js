@@ -50,7 +50,7 @@ const config = {
     social: {
       // Replace these clearly marked placeholders with your real links.
       github: 'https://github.com/salahsbaii',
-      linkedin: 'https://www.linkedin.com/in/salah-sbai-033392366?utm_source=share_via&utm_content=profile&utm_medium=member_android',
+      linkedin: 'linkedin.com/in/salah-sbai-033392366',
       email: 'sbaisalah123@gmail.com',
     },
   },
