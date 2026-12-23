@@ -7,9 +7,14 @@
          title="GitHub - replace placeholder">GitHub</a>
       <a href="<%= site.social.linkedin %>" target="_blank" rel="noopener noreferrer"
          title="LinkedIn - replace placeholder">LinkedIn</a>
-      <a href="<%= site.social.email %>" title="Email - replace placeholder">Email</a>
+      <a
+        href="mailto:<%= site.social.email %>"
+        data-copy-email="<%= site.social.email %>"
+        aria-label="Copy email address to clipboard"
+      >Email</a>
     </nav>
 
     <a class="footer__top" href="<%= currentPath === '/' ? '#home' : '/' %>">Back to top</a>
   </div>
+  <p class="copy-notification" data-copy-notification role="status" aria-live="polite" aria-atomic="true" hidden></p>
 </footer>

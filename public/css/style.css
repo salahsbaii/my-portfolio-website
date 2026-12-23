@@ -640,10 +640,12 @@ code {
 }
 
 .navbar__brand-mark {
+  position: relative;
   display: inline-grid;
   width: 36px;
   height: 36px;
   place-items: center;
+  overflow: hidden;
   border: var(--border-width) solid var(--color-accent-line);
   border-radius: var(--radius-md);
   background: var(--color-accent-soft);
@@ -651,6 +653,49 @@ code {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   letter-spacing: var(--tracking-wide);
+  animation: brand-mark-pulse 3.6s ease-in-out infinite;
+}
+
+.navbar__brand-mark > span {
+  position: relative;
+  z-index: 1;
+}
+
+.navbar__brand-mark::before {
+  position: absolute;
+  top: -25%;
+  left: -65%;
+  width: 45%;
+  height: 150%;
+  background: linear-gradient(90deg, transparent, rgba(244, 244, 245, 0.55), transparent);
+  content: '';
+  transform: rotate(30deg);
+  animation: brand-mark-shine 3.6s ease-in-out infinite;
+}
+
+@keyframes brand-mark-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: none;
+  }
+
+  50% {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-glow);
+  }
+}
+
+@keyframes brand-mark-shine {
+  0%,
+  14% {
+    left: -65%;
+  }
+
+  40%,
+  100% {
+    left: 130%;
+  }
 }
 
 .navbar__links .navbar__cv {
@@ -1354,9 +1399,48 @@ code {
   color: var(--color-accent-hover);
 }
 
+.copy-notification {
+  position: fixed;
+  z-index: 200;
+  right: var(--gutter);
+  bottom: var(--space-5);
+  left: var(--gutter);
+  width: fit-content;
+  max-width: calc(100% - 2 * var(--gutter));
+  margin-inline: auto;
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width) solid var(--color-accent-line);
+  border-radius: var(--radius-md);
+  background: var(--color-card);
+  box-shadow: var(--shadow-card);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+}
+
+.copy-notification[hidden] {
+  display: none;
+}
+
+.copy-notification[data-state='success'] {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-hover);
+}
+
+.copy-notification[data-state='error'] {
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #fca5a5;
+}
+
 .footer__top {
   width: fit-content;
   font-weight: var(--weight-medium);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar__brand-mark,
+  .navbar__brand-mark::before {
+    animation: none;
+  }
 }
 
 @media (min-width: 640px) {

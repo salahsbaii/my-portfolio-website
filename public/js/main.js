@@ -4,7 +4,69 @@ document.addEventListener('DOMContentLoaded', () => {
   initMobileNav();
   initProfileFallback();
   initContactForm();
+  initEmailCopy();
 });
+
+function initEmailCopy() {
+  const emailLink = document.querySelector('[data-copy-email]');
+  const notification = document.querySelector('[data-copy-notification]');
+
+  if (!emailLink || !notification) return;
+
+  let notificationTimeout;
+
+  emailLink.addEventListener('click', async (event) => {
+    event.preventDefault();
+
+    try {
+      await copyTextToClipboard(emailLink.dataset.copyEmail);
+      showCopyNotification(notification, 'Email copied to clipboard.', 'success');
+    } catch (error) {
+      showCopyNotification(
+        notification,
+        `Could not copy email. Please copy it manually: ${emailLink.dataset.copyEmail}`,
+        'error',
+      );
+    }
+
+    clearTimeout(notificationTimeout);
+    notificationTimeout = setTimeout(() => {
+      notification.hidden = true;
+    }, 3500);
+  });
+}
+
+async function copyTextToClipboard(text) {
+  if (navigator.clipboard?.writeText) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.setAttribute('readonly', '');
+  textarea.style.position = 'fixed';
+  textarea.style.opacity = '0';
+  document.body.append(textarea);
+  textarea.select();
+
+  let copied;
+  try {
+    copied = document.execCommand('copy');
+  } finally {
+    textarea.remove();
+  }
+
+  if (!copied) {
+    throw new Error('Clipboard copy was not available.');
+  }
+}
+
+function showCopyNotification(notification, message, state) {
+  notification.dataset.state = state;
+  notification.textContent = message;
+  notification.hidden = false;
+}
 
 function initContactForm() {
   const form = document.querySelector('[data-contact-form]');
